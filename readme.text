@@ -1,0 +1,574 @@
+# TourSafe – Smart Tourist Safety Monitoring System (TSMS)
+
+## 1. Project Overview
+
+TourSafe is a Smart Tourist Safety Monitoring System designed to improve tourist safety through real-time GPS tracking, geofencing, risk assessment, and emergency response mechanisms.
+
+The system allows tourists to share their live location while travelling. Administrators can monitor active tourists through a live map, identify dangerous zones, receive SOS alerts, and respond to potential safety threats.
+
+### Main Objectives
+
+- Improve tourist safety using real-time location monitoring.
+- Monitor tourist movement through GPS.
+- Identify risky locations using geofencing.
+- Generate alerts when tourists enter or leave restricted or critical zones.
+- Provide an emergency SOS feature.
+- Help administrators monitor tourist activities through a centralized dashboard.
+
+## 2. Main Features
+
+### Tourist Module
+- Tourist registration and login.
+- Start and stop tour functionality.
+- Real-time GPS location tracking.
+- Live map visualization.
+- SOS emergency alert.
+- Geofence entry and exit notifications.
+- Risk percentage monitoring.
+- Safe, Warning and Danger status.
+
+### Admin Module
+- Secure administrator login.
+- Admin dashboard.
+- Total tourist statistics.
+- Safe, Warning and Danger tourist counts.
+- Active tourist monitoring.
+- Live tourist location map.
+- SOS emergency alert monitoring.
+- Geofence management.
+- Risk zone management.
+- Tourist information management.
+
+### Geofencing and Risk Assessment
+- Create geographical safety zones.
+- Define zone radius.
+- Configure zone types such as SAFE, WARNING and CRITICAL.
+- Assign risk levels such as LOW, MEDIUM and HIGH.
+- Detect tourist entry and exit.
+- Increase risk percentage when tourists enter critical areas.
+- Display on-screen safety alerts.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development server |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MySQL | Database management |
+| Socket.IO | Real-time communication |
+| MapLibre GL JS | Interactive maps |
+| OpenFreeMap | Map tile/style provider |
+| Nominatim | Location search and geocoding |
+| OSRM | Route calculation |
+| Material UI | UI components |
+| Lucide React | Icons |
+| HTML, CSS, JavaScript | Frontend development |
+
+## 4. System Requirements
+
+Install the following software before running the project:
+
+1. Node.js (LTS version recommended).
+2. npm (included with Node.js).
+3. MySQL Server.
+4. MySQL Workbench (optional).
+5. Visual Studio Code.
+6. Git (optional).
+
+Check your installations:
+
+```bash
+node -v
+npm -v
+git --version
+```
+
+## 5. Project Folder Structure
+
+The project is organized into frontend and backend modules.
+
+```text
+TSMS/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── admin/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── .env
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── config/
+│   │   └── database.js
+│   │
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── uploads/
+│   ├── .env
+│   ├── server.js
+│   └── package.json
+│
+├── README.md
+└── .gitignore
+```
+
+Note: This is a logical reference structure. Keep your existing folder names and files if they differ.
+
+## 6. Download the Project
+
+Clone the GitHub repository:
+
+```bash
+git clone https://github.com/Aquib-Mulla/TSMS.git
+```
+
+Navigate into the project:
+
+```bash
+cd TSMS
+```
+
+If you have already downloaded the ZIP file, extract it and open the extracted folder in Visual Studio Code.
+
+## 7. Backend Installation
+
+Open the terminal in VS Code.
+
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Install all backend dependencies:
+
+```bash
+npm install
+```
+
+If the project does not contain a package.json file, initialize npm first:
+
+```bash
+npm init -y
+```
+
+Install the main backend packages only if they are missing from your existing package.json:
+
+```bash
+npm install express mysql2 cors dotenv socket.io
+```
+
+Install development tools if required:
+
+```bash
+npm install --save-dev nodemon
+```
+
+### Backend Dependencies
+
+- express – Backend web framework.
+- mysql2 – MySQL database connection.
+- cors – Cross-origin resource sharing.
+- dotenv – Environment variable management.
+- socket.io – Real-time communication.
+- nodemon – Automatic server restart during development.
+
+## 8. Database Configuration
+
+### Step 1: Start MySQL
+
+Open MySQL Workbench or MySQL Command Line Client.
+
+### Step 2: Create Database
+
+Execute:
+
+```sql
+CREATE DATABASE toursafe;
+
+USE toursafe;
+```
+
+### Step 3: Database Tables
+
+The project uses the following main database tables:
+
+| Table | Purpose |
+|---|---|
+| admins | Administrator accounts |
+| users | Tourist registration details |
+| tourist_locations | Tourist GPS locations |
+| geofences | Geographical safety zones |
+| imported_files | Uploaded geofence files |
+
+Use the existing project SQL schema or database initialization scripts to create the tables and their required columns.
+
+Do not recreate existing tables without checking the schema first.
+
+## 9. Backend Environment Variables
+
+Create a `.env` file inside the backend folder.
+
+Example:
+
+```env
+PORT=5000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=toursafe
+DB_PORT=3306
+
+NODE_ENV=development
+```
+
+Replace `your_mysql_password` with your actual MySQL password.
+
+If your existing database configuration uses different variable names or SSL settings, retain those names and settings.
+
+Never upload your `.env` file to GitHub.
+
+## 10. Frontend Installation
+
+Open another terminal in VS Code.
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+If required packages are missing, install them:
+
+```bash
+npm install react react-dom react-router-dom
+npm install maplibre-gl
+npm install @mui/material @emotion/react @emotion/styled
+npm install lucide-react socket.io-client
+```
+
+Install Vite if it is missing:
+
+```bash
+npm install -D vite
+```
+
+### Frontend Dependencies
+
+- react – User interface development.
+- react-dom – React rendering.
+- react-router-dom – Page navigation.
+- maplibre-gl – Interactive maps.
+- @mui/material – UI components.
+- @emotion/react – Styling support.
+- @emotion/styled – Styled components.
+- lucide-react – Icons.
+- socket.io-client – Real-time backend communication.
+- vite – Development server and build tool.
+
+## 11. Frontend Environment Variables
+
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+This URL connects the frontend with the backend API.
+
+If the project uses a different backend port, update the URL accordingly.
+
+## 12. Start the Backend Server
+
+Open Terminal 1:
+
+```bash
+cd backend
+```
+
+Install dependencies if this is the first run:
+
+```bash
+npm install
+```
+
+Start the backend:
+
+```bash
+node server.js
+```
+
+If nodemon is configured:
+
+```bash
+npx nodemon server.js
+```
+
+Expected result:
+
+```text
+Server running on port 5000
+Database connected successfully
+Socket.IO server initialized
+```
+
+The exact messages depend on your server implementation.
+
+## 13. Start the Frontend Server
+
+Open Terminal 2:
+
+```bash
+cd frontend
+```
+
+Install dependencies if required:
+
+```bash
+npm install
+```
+
+Start the React application:
+
+```bash
+npm run dev
+```
+
+Expected Vite development URL:
+
+```text
+http://localhost:5173
+```
+
+Open the URL in your browser.
+
+## 14. Complete Project Startup
+
+You need two terminal windows.
+
+### Terminal 1 – Backend
+
+```bash
+cd backend
+npm install
+node server.js
+```
+
+### Terminal 2 – Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
+
+Keep both terminals running while using the application.
+
+## 15. Real-Time Location Tracking
+
+The system uses browser GPS functionality to obtain tourist coordinates.
+
+The process works as follows:
+
+1. Tourist logs into the application.
+2. Tourist clicks Start Tour.
+3. Browser requests location permission.
+4. GPS coordinates are collected.
+5. Location information is sent to the backend.
+6. Backend processes and stores location updates in MySQL.
+7. Socket.IO can distribute real-time updates.
+8. Admin dashboard displays tourist locations on MapLibre.
+
+## 16. Geofencing System
+
+Geofencing is used to define geographical boundaries around particular locations.
+
+Each geofence contains:
+
+- Geofence name.
+- Latitude.
+- Longitude.
+- Radius.
+- Zone type.
+- Risk level.
+- Description.
+- Active/inactive status.
+- Entry alert setting.
+- Exit alert setting.
+
+When a tourist enters a geofence:
+
+1. The system checks the tourist's current coordinates.
+2. It calculates the distance from the geofence center.
+3. If the tourist is within the defined radius, the system identifies zone entry.
+4. Risk percentage is updated according to the risk configuration.
+5. A safety notification is displayed.
+
+## 17. Map Integration
+
+TourSafe uses MapLibre GL JS for displaying interactive maps.
+
+Map-related services:
+
+- MapLibre GL JS – Map rendering.
+- OpenFreeMap – Map styles and tiles.
+- Nominatim – Geocoding and location search.
+- OSRM – Route calculation.
+
+These services have their own usage policies and service limits. Internet connectivity is required for their online map services.
+
+## 18. Build Frontend for Production
+
+To generate production files:
+
+```bash
+cd frontend
+npm run build
+```
+
+The production build is generally generated inside:
+
+```text
+frontend/dist/
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+The backend must also be deployed and configured with the production database and frontend origin.
+
+## 19. Common Errors and Solutions
+
+### Error: npm is not recognized
+
+Install Node.js and restart the terminal.
+
+Check:
+
+```bash
+node -v
+npm -v
+```
+
+### Error: Cannot find module
+
+Navigate to the correct project folder and run:
+
+```bash
+npm install
+```
+
+### Error: Database connection failed
+
+Check:
+
+- MySQL service is running.
+- Database name is correct.
+- Username and password are correct.
+- Port number is correct.
+- Database tables exist.
+
+### Error: Port already in use
+
+Close the existing server process or configure another available port.
+
+### Error: CORS error
+
+Verify that the backend allows requests from the frontend origin.
+
+### Error: Map is not displaying
+
+Check:
+
+- Internet connectivity.
+- MapLibre CSS import.
+- Map container height and width.
+- Map style URL.
+- Browser console errors.
+
+### Error: GPS location not working
+
+Check:
+
+- Browser location permission.
+- Device GPS settings.
+- Secure context requirements. Localhost is generally supported; deployed websites should use HTTPS.
+
+## 20. GitHub Commands
+
+Check project status:
+
+```bash
+git status
+```
+
+Add modified files:
+
+```bash
+git add .
+```
+
+Commit changes:
+
+```bash
+git commit -m "Update TourSafe project"
+```
+
+Push changes:
+
+```bash
+git push origin main
+```
+
+Never commit database passwords, environment files, or private credentials.
+
+## 21. Future Enhancements
+
+- Mobile application integration.
+- SMS and email emergency notifications.
+- Improved risk prediction.
+- Offline safety information.
+- Tourist emergency contact integration.
+- Advanced analytics and reporting.
+
+## 22. Conclusion
+
+TourSafe provides an integrated tourist safety monitoring solution by combining GPS tracking, geofencing, real-time communication, risk assessment, and emergency response.
+
+The system aims to help administrators monitor tourist safety and respond to potentially dangerous situations efficiently.
+
+---
+
+**Project Name:** TourSafe – Smart Tourist Safety Monitoring System
+
+**Project Type:** Final Year Engineering Project
+
+**GitHub Repository:** https://github.com/Aquib-Mulla/TSMS
+
+**Technology Stack:** React.js, Node.js, Express.js, MySQL, MapLibre GL JS and Socket.IO.
